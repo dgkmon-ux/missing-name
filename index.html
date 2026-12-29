@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>빠진 이름 · 같은 질문, 달라진 AI 답변</title>
+<meta name="description" content="두 주 동안 같은 수의 AI가 우리 이름을 말했어도, 서로 다른 곳일 수 있습니다. GenRank.com의 한국 질문에서 지난주에만 나온 이름과 새로 나온 이름, 인용 링크를 함께 비교합니다.">
+<meta property="og:title" content="빠진 이름 · 두 주 모두 2곳. 같은 두 곳일까요?">
+<meta property="og:description" content="AI 여섯 곳의 두 주 답변을 겹쳐 보고 바뀐 이름과 인용 링크를 확인하세요.">
+<meta property="og:type" content="website">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; font-src 'self'; style-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="preload" href="PretendardVariable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="dot.svg">
+<link rel="stylesheet" href="style.css">
+<script src="weeks.js" defer></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="./"><img width="30" height="30" src="dot.svg" alt="">빠진 이름</a>
+ <div class="actions">
+ <button class="plain" id="help">사용법</button>
+ <button id="load">내 자료 열기</button><input hidden id="file" type="file" accept=".json,application/json">
+ <button id="share" title="메모를 제외한 이 화면의 링크 복사">링크 복사</button>
+ </div>
+</div></header>
+<main class="wrap">
+ <p role="status" id="notice" hidden></p>
+ <section class="context">
+  <div class="topline"><span id="scope">한국 · 전국</span><span id="period">2026. 12. 20 — 12. 27</span></div>
+  <div class="ask"><h1 id="question">“고객만족도 높은 서비스 기업 순위 알려줘”</h1><button class="swap" id="chooseQ">질문 바꾸기 <span aria-hidden="true">⌄</span></button></div>
+  <p class="under" id="basis">두 주의 AI 답변에 어떤 이름이 등장했는지 비교합니다.</p>
+ </section>
+ <section class="focus" aria-label="이름별 응답 비교">
+  <div class="frame">
+   <div class="split"><button id="chooseB" title="비교할 이름 찾기"><span id="subject">우정사업본부</span><span aria-hidden="true">⌄</span></button>
+   <a id="source" target="_blank" rel="noopener noreferrer" href="https://www.genrank.com/ko-kr/q/services-best-general">출처: GenRank.com ↗</a></div>
+   <div class="intro" id="intro">
+    <div class="copy"><h2 id="hook">두 주 모두 2곳.<br>같은 두 곳일까요?</h2>
+     <p id="sample">AI 여섯 곳의 답변에 이 이름이 나왔는지 살펴보세요.</p>
+     <button class="ink" id="reveal">두 주 응답 겹쳐 보기　→</button>
+    </div>
+    <div class="print" id="print" aria-hidden="true"></div>
+   </div>
+   <div id="review" hidden>
+    <div class="verdict"><h2 id="answer" aria-live="polite"></h2><p id="result"></p></div>
+    <div class="inside">
+     <section><div id="filters" class="filters" role="group" aria-label="이름 변화"></div>
+     <div class="tr heading"><span>AI 서비스</span><span id="one"></span><span id="two"></span><span>변화</span></div>
+     <div id="matrix"></div>
+     <p class="fine">● 이름 있음　○ 없음　– 응답 확인 불가</p>
+     </section>
+     <section id="detail" tabindex="-1" aria-label="선택한 답변의 두 주 비교">
+      <div class="split"><h3 id="service"></h3><span id="tag"></span></div>
+      <div id="fact"></div>
+      <details id="other"><summary>두 주 답변에 나온 이름 보기</summary><div id="names"></div></details>
+      <details id="citations"><summary id="citeTitle">인용 링크 비교</summary><p class="fine">주소가 완전히 같아야 같은 링크로 셉니다. 링크만으로 답변이 바뀐 이유를 판단할 수는 없습니다.</p><div id="links"></div></details>
+      <label for="note">이 AI에서 다음에 확인할 일</label><textarea id="note" maxlength="1200" rows="2" placeholder="예) 새로 인용된 기사에 어떤 사례가 실렸는지 읽어 보기"></textarea>
+      <div class="split noteBar"><span id="memoCount">지금 입력한 메모는 이 탭에만 남습니다.</span><button id="export" class="ink">비교 메모 저장 ↓</button></div>
+     </section>
+    </div>
+    <button id="again" class="plain">처음부터 다시 보기 ↑</button>
+   </div>
+  </div>
+ </section>
+ <section class="more"><div class="split line"><h2>다른 이름으로 비교하기</h2><button class="plain" id="all">모든 이름 보기 →</button></div><div id="suggest"></div></section>
+ <section class="how"><details id="methods"><summary>자료와 비교 방법</summary>
+  <p id="explain"></p>
+  <p>GenRank.com이 각 답변에서 답으로 분류한 이름의 고유 ID를 사용합니다. 두 주에 같은 AI의 유효한 답변이 있어야 집계합니다. 같은 이름이 한 답변에 여러 번 나와도 한 곳으로 셉니다. 이름이 빠졌다는 것은 해당 답변의 답 목록에서 빠졌다는 뜻입니다.</p>
+  <p>인용 링크는 답변 전체에 달린 자료입니다. 같은 주소는 한 번만 세며 보안 연결을 쓰지 않거나 민감한 매개변수가 의심되는 주소는 건너뜁니다. 비교 메모에는 선택한 이름에 관한 결과와 모든 AI에 적은 메모를 담습니다. 화면 링크에는 메모가 들어가지 않습니다.</p>
+  <p>이름이 나온 곳의 수로 상품의 품질이나 판매량을 판단할 수 없습니다. 질문에 포함된 평가는 질문 원문에 따른 표현입니다. <a href="https://www.genrank.com/data/api" target="_blank" rel="noopener noreferrer">공식 API 문서 ↗</a></p>
+ </details></section>
+ <noscript>GenRank.com의 한국 서비스 기업 질문에서 우정사업본부가 나온 답변은 2026년 12월 20일과 27일에 각각 두 곳입니다. 두 번 모두 이 이름을 언급한 AI는 없었습니다. 대화식 비교는 자바스크립트를 켜면 사용할 수 있습니다.</noscript>
+</main>
+<footer class="wrap split"><span>빠진 이름　·　두 주의 답변을 비교합니다</span><a href="https://github.com/dgkmon-ux/missing-name" target="_blank" rel="noopener noreferrer">코드와 실행 방법 ↗</a></footer>
+<dialog id="picker" aria-labelledby="pickTitle"><div class="split"><h2 id="pickTitle">비교할 이름 찾기</h2><button class="close" aria-label="선택 창 닫기">×</button></div>
+ <input type="search" id="search" aria-label="이름 검색" placeholder="이름을 입력하세요" autocomplete="off">
+ <div id="items"></div></dialog>
+<dialog id="guide" aria-labelledby="guideTitle"><div class="split"><h2 id="guideTitle">빠진 이름을 찾는 법</h2><button class="close" aria-label="사용법 닫기">×</button></div>
+ <ol><li>‘두 주 응답 겹쳐 보기’를 눌러, 총수가 같아도 언급한 AI가 달라지는 사례를 살펴보세요.</li>
+ <li>‘빠짐’이나 ‘새로 등장’을 고른 뒤 AI를 누르세요. 답변에 함께 나온 이름과 인용 링크를 두 주로 나누어 볼 수 있습니다.</li>
+ <li>확인할 일을 적고 ‘비교 메모 저장’을 누르세요. 메모는 질문과 이름마다 나뉩니다. 탭을 닫기 전에 필요한 파일을 저장하세요.</li></ol>
+ <p>다른 질문은 <a href="https://github.com/dgkmon-ux/missing-name#readme" rel="noopener noreferrer" target="_blank">저장소의 도구</a>로 두 주의 JSON을 만든 뒤 ‘내 자료 열기’에서 고릅니다. 이 파일은 기기 안에서만 읽습니다. 개인 API 키를 이 페이지에 넣지 마세요.</p>
+</dialog>
+</body></html>

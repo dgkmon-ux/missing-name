@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+*.json
+.env*
+*.dpapi
+*.log
+*.mp4
+.DS_Store
